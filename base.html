@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | TenderChain</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('dashboard') }}">TenderChain</a>
+  {% if user %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Tenders</a>
+    {% if user.role in ('officer', 'auditor') %}
+    <a href="{{ url_for('bidders') }}">Bidders</a>
+    <a href="{{ url_for('collusion') }}">Collusion</a>
+    {% endif %}
+    <a href="{{ url_for('explorer') }}">Blockchain</a>
+    <a href="{{ url_for('nodes') }}">Integrity</a>
+    <a href="{{ url_for('models') }}">AI models</a>
+  </nav>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="token" value="{{ token }}">
+    <span>{{ user.username }} ({{ user.role }})</span> <button class="plain">Log out</button>
+  </form>
+  {% endif %}
+</header>
+<main>
+  {% for kind, message in get_flashed_messages(with_categories=true) %}<p class="message {{ kind }}">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
